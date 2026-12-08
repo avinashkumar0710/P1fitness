@@ -1,0 +1,6 @@
+{
+  "name": "P1 Fitness - Best Gym in Raipur",
+  "description": "P1 Fitness in Amlihdih, New Rajendra Nagar, Raipur — 4.8-rated air-conditioned gym offering strength & cardio training, personal training, Zumba, yoga, and aerobics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

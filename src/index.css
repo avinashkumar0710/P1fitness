@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f1f3f6;
+  --color-panel: #eef2f6;
+  --color-surface: #ffffff;
+  --color-line: #dce3ec;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-brand: #e84e1b;
+  --color-brand-dark: #cf3f10;
+  --color-navy: #1e3a8a;
+  --color-blue-accent: #1d4ed8;
+  --color-teal-accent: #0f766e;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f1f3f6;
+    color: #0f172a;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-weight: 500;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  strong {
+    font-weight: 600;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reference heading rhythm: section titles in navy, card titles in blue.
+   Deliberately unlayered so these beat the text-colour utilities on headings. */
+h2.font-display {
+  color: #1e3a8a;
+}
+
+h3.font-display {
+  color: #1d4ed8;
+}
+
+/* Skewed orange kicker chip used above every section heading in the reference */
+.eyebrow {
+  display: inline-block;
+  background: #e84e1b;
+  color: #ffffff;
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: skewX(-12deg);
+}
+
+.eyebrow > span {
+  display: inline-block;
+  transform: skewX(12deg);
+}
+
+/* "Book Free Trial" attention pulse (zoom in / zoom out) */
+@keyframes ctaPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.cta-pulse {
+  animation: ctaPulse 2.2s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.cta-pulse:hover,
+.cta-pulse:focus-visible {
+  animation-play-state: paused;
+  transform: scale(1.02);
+}
+
+/* Orange service ticker */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: max-content;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-strip:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-strip {
+  background: #e84e1b;
+  color: #ffffff;
+  overflow: hidden;
+  padding: 4px 0;
+}
+
+/* Member reviews marquee */
+.review-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 4px 0;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 48px,
+    #000 calc(100% - 48px),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 48px,
+    #000 calc(100% - 48px),
+    transparent
+  );
+}
+
+.review-marquee-track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  animation: marqueeScroll 90s linear infinite;
+}
+
+.review-marquee:hover .review-marquee-track,
+.review-marquee:focus-within .review-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+  .cta-pulse,
+  .cta-pulse:hover,
+  .cta-pulse:focus-visible {
+    animation: none !important;
+    transform: none;
+  }
+  .review-marquee {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .review-marquee-track {
+    animation: none !important;
+  }
+}

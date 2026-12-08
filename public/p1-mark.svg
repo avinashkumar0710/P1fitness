@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="P1 Fitness">
+  <defs>
+    <linearGradient id="p1MarkGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2642e" />
+      <stop offset="1" stop-color="#cf3f10" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="url(#p1MarkGradient)" />
+  <g fill="#ffffff">
+    <!-- P -->
+    <path fill-rule="evenodd" d="M17 16h6a9 9 0 0 1 0 18v14h-6V16Zm6 6a3 3 0 0 1 0 6Z" />
+    <!-- 1, drawn as an upright dumbbell: collar, plate, bar, plate, collar -->
+    <rect x="39.5" y="14" width="7" height="3.5" rx="1.75" />
+    <rect x="36" y="17.5" width="14" height="6.5" rx="2" />
+    <rect x="41" y="24" width="4.5" height="16" rx="2" />
+    <rect x="36" y="40" width="14" height="6.5" rx="2" />
+    <rect x="39.5" y="46.5" width="7" height="3.5" rx="1.75" />
+  </g>
+</svg>
